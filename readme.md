@@ -1,6 +1,6 @@
-# Projeto Base com MariaDB
+# Nexus
 
-Este projeto deve ser usado como ponto de partida para criar o projeto que você vai entregar para o professor. 
+Projeto de conclusão do curso de Desenvolvimento de Sistema do SENAI Zerbini
 
 # Pré-requisitos
 
@@ -11,27 +11,20 @@ Este projeto deve ser usado como ponto de partida para criar o projeto que você
 # Instalação do projeto
 
 
-1. Baixe este projeto usando degit
+1. Baixe este projeto usando
 
-`npx degit josuemrosario/<repositorio> <pasta>`
+`git clone https://github.com/Bellesil/nexus`
 
 
-| TROQUE | POR |
-|----------|----------|
-| `<repositorio>` | nome do repositorio que sera usado como base (este por exemplo)|
-| `<pasta>` | Nome da pasta do seu projeto que será criada automaticamente |
+2. Instale todas as dependencias rodando o comando ```npm i```
 
-2. Instale todas as dependencias
+3. Configure o arquivo .env
 
-```
-npm i
-```
+  Para configurar Faça uma copia do arquivo .env.example e renomeie para .env
 
-3. Faça uma copia do arquivo .env.example e renomeie para .env
+  obs: Guarde o arquivo .env em local seguro. Este arquivo não será enviado ao github e precisa ser recriado ou substituido todas as vezes em que o projeto for baixado do gihub
 
-obs: Guarde o arquivo .env em local seguro. Este arquivo não será enviado ao github e precisa ser recriado todas as vezes em que o projeto for baixado do gihub
-
-4. Altere as configurações do arquivo .env
+ - Altere as configurações do arquivo .env
 
 | VARIAVEL | DESCRIÇÃO |
 |----------|----------|
@@ -42,24 +35,16 @@ obs: Guarde o arquivo .env em local seguro. Este arquivo não será enviado ao g
 |DBPASS | Senha para acesso ao banco |
 
 
-5. Rode o projeto
+5. Crie o banco de dados
 
-```
-npm run dev
-```
+- O arquivo Docs\Banco Dados\createdatabase.sql contém o comando para criar o banco de dados
 
-6. Configure o Git/Github
+6. Crie as tabelas e popule com os dados iniciais
 
-O projeto é baixado sem a configuração do git ou github portanto será necessário criar o repositório local(git) e remoto(github) além de subir as atualizações.
+- Rode o comando ```npm run setup-db``  para criar as tabelas
+- Rode o comando ```npm run setup-db-dados``  para popular os dados iniciais
 
-## Algumas informações para uso do projeto
-
-Use a pasta docs para colocar todos os documentos relativos ao seu projeto tais como :
-- Diagrama de classe
-- Dicionario de dados
-- Modelo conceitual
-- Scripts de criação do banco
-- Trabalho de conclusão de curso
+5. Rode o projeto usando o comando ```npm run dev```
 
 ## Tecnologias utilizadas/configuradas neste projeto
 
