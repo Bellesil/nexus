@@ -1,0 +1,14 @@
+<div class="turma-card" data-status="ativa" data-professor="Ana">
+    <div class="turma-header">
+        <span class="turma-title"><%=turma.nomeTurma %></span>
+        <span class="turma-course-tag"><%=turma.nivelEnsino %></span>
+    </div>
+    <div class="turma-body">
+        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong><%=  turma.professorNome %></p>
+        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> <%= turma.alunos %></p>
+        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> <%= turma.turno %></p>
+    </div>
+    <div class="turma-footer">
+        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=6AnoC'">Gerenciar</button>
+    </div>
+</div>

@@ -1,17 +1,25 @@
 // controllers/turmaController.js
-const turmaModel = require('../models/Turma');
+const turmaModel = require('../models/turmaModel');
 
 
 exports.mostraPaginacursosTurmas = (req, res) => {
     
     console.log('mainController.js','mostraPaginacursosTurmas()');
+
+    turmaModel.todasTurmas().then((dadosdb)=>{
+        console.log(dadosdb)
+
+        const dados = { 
+                titulo: 'Gestão de Cursos e Turmas', 
+                turmas: dadosdb
+        };
+        
+        res.render('cursosTurmas', {dados:dados});        
+
+
+    })
     
-    const dadosDaPagina = {
-        dados: { 
-            titulo: 'Gestão de Cursos e Turmas', 
-        }
-    };
-    res.render('cursosTurmas', dadosDaPagina);
+
 }
 
 
@@ -85,24 +93,26 @@ exports.mostrarFormularioCadastro = async (req, res) => {
 
 // ROTA POST: Processa o envio do formulário (Salva no Banco)
 exports.cadastrarTurma = async (req, res) => {
-    const dadosTurma = req.body;
 
-    // Validação básica
-    if (!dadosTurma.nomeTurma || !dadosTurma.nivelEnsino || !dadosTurma.turno || !dadosTurma.professor) {
-        return res.status(400).json({
-            erro: 'Todos os campos obrigatórios devem ser preenchidos.'
-        });
-    }
+    console.log('turmaController','cadastrarTurma()')
+    console.log('req.body',req.body)
+
+
+    const dadosTurma = req.body;
+    dadosTurma.vagasDisponiveis = '0';
+    
 
     try {
         // Chama o Model para salvar os dados
         const resultado = await turmaModel.criar(dadosTurma);
 
-        // Resposta de sucesso
-        res.status(201).json({
-            alert: 'Turma cadastrada com sucesso!',
-            turmaId: resultado.insertId
-        });
+        // // Resposta de sucesso
+        // res.status(201).json({
+        //     alert: 'Turma cadastrada com sucesso!',
+        //     turmaId: resultado.insertId
+        // });
+
+        return res.redirect('/cursosTurmas')
     } catch (error) {
         console.error("Erro no Controller ao cadastrar turma:", error);
         res.status(500).json({ erro: 'Erro interno ao tentar cadastrar a turma.' });
