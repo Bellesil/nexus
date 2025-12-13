@@ -55,9 +55,6 @@ const mostraPaginatelaPrincAdm = (req, res) => {
 
 
 
-
-
-
 const mostraPaginaocorrencias = (req, res) => {
     console.log('mainController.js','mostraPaginaocorrencias)');
     

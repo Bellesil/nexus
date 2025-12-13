@@ -29,11 +29,14 @@ router.get('/aluno', alunoController.mostraPaginaAluno);
 //===============================================================================================================================================
 router.get('/cursosTurmas', turmaController.mostraPaginacursosTurmas);
 router.get('/cadnovaTurma', turmaController.mostraPaginacadnovaTurma);
-router.post('/turmas', turmaController.cadastrarTurma);
+router.post('/cadTurma', turmaController.cadastrarTurma);
 
 router.get('/gerenciamentoTurmas', turmaController.mostraPaginagerenciamentoTurmas); //botao gerenciar
 
 router.get('/telaTest', turmaController.mostraPaginatelaTest);
+
+
+
 
 
 

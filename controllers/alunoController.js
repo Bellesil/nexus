@@ -1,5 +1,5 @@
 // controllers/turmaController.js
-const alunoModel = require('../models/Aluno');
+const Aluno = require('../models/AlunoModel.js');
 const Ocorrencias = require('../models/ocorrenciasModel.js')
 
 
@@ -55,18 +55,19 @@ exports.mostraPaginacadUsuario = (req, res) => {
 exports.cadastrarUsuario = (req, res) => {
     console.log('alunoController.js','cadastrarUsuario()')
     console.log('req.session',req.session)
-    console.log('req.session',req.body)
+    console.log('req.body',req.body)
 
-    process.exit()
+    try {
+        Aluno.criarAluno(req.body)
+    } catch (error) {
+        console.log('Erro ao cadastrar usuario')
+        console.log("Erro:", error);
+        process.exit()
+    }
+
+    
 
 }
-
-
-
-
-
-
-
 
 
 // ROTA GET: Mostra o formulário de cadastro (Renderiza a View)

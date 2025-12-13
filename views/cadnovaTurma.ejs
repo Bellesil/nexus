@@ -51,7 +51,7 @@
                 <div class="card-header">
                     Detalhes da Turma
                 </div>
-                  <form id="formNovaTurma" action="/turmas" method="POST"> 
+                  <form id="formNovaTurma" action="/cadTurma" method="POST"> 
                     
                     <div class="form-group">
                         <label for="nomeTurma">Nome da Turma <span class="required">*</span></label>
@@ -81,7 +81,7 @@
 
                     <div class="form-group">
                         <label for="professor">Professor(a) Responsável <span class="required">*</span></label>
-                        <select id="professor" name="professor" class="input-select" required>
+                        <select id="professor" name="professorNome" class="input-select" required>
                             <option value="" disabled selected>Selecione o Professor(a)...</option>
                             <option value="maria">Maria da Silva</option>
                             <option value="ana">Ana Lúcia</option>
@@ -90,8 +90,8 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="vagas">Vagas Máximas</label>
-                            <input type="number" id="vagas" name="vagas" class="input-text" value="30" min="1">
+                            <label for="vagasTotais">Vagas Máximas</label>
+                            <input type="number" id="vagasTotais" name="vagasTotais" class="input-text" value="30" min="1">
                         </div>
                         <div class="form-group">
                             <label for="anoLetivo">Ano Letivo <span class="required">*</span></label>
