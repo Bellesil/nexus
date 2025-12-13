@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <%- include('./partials/head_telaTest') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Aluno - Nexus Flow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+      <link rel="icon" href="/IMG/android-chrome-192x192.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/telaTest.css">
+    
+    <link rel="stylesheet" href="/css/telaPrincAdm.css">
+    <link rel="stylesheet" href="/css/cursosTurmas.css"> 
+    
+</head>
+<body>
+
+    <div class="navbar">
+    
+    <button class="back-button" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <div class="logo">
+        <img src="/img/android-chrome-192x192.png" alt="Logo da Empresa">
+        <span>Nexus Flow</span>
+    </div>
+    
+    <div class="user-info">
+        <span>Olá, Administrador!</span>
+        <a href="/logout">Sair</a>
+    </div>
+</div>
+    
+    
+    <main class="profile-container">
+        <div class="profile-card">
+          <div class="profile-image">
+    <img id="aluno-foto" src="/img/default-user.png" alt="Foto do Usuário">
+</div>
+
+            
+           <div class="profile-details">
+    
+    <h2 id="aluno-nome-titulo">Carregando Perfil...</h2> 
+    
+    <div class="info-group">
+        <p><strong>Matrícula:</strong> <span id="aluno-matricula">...</span></p>
+    </div>
+
+    <div class="info-group">
+        
+        <p><strong>CPF:</strong> <span id="aluno-cpf">...</span></p> 
+        
+        <p><strong>Data de Nascimento:</strong> <span id="aluno-data-nasc">...</span></p>
+        
+        <p><strong>E-mail:</strong> <span id="aluno-email">...</span></p>
+        
+        <p><strong>Sexo:</strong> <span id="aluno-sexo">...</span></p>
+        
+        <p><strong>Telefone:</strong> <span id="aluno-telefone">...</span></p>
+        
+        <p><strong>Turma:</strong> <span id="aluno-turma">...</span></p> 
+    </div>
+</div>
+    </main>
+
+ <script>
+        // O Express injeta o valor real da matrícula aqui (Ex: "M1001")
+        const MATRICULA_ATUAL = "<%= dados.aluno.matricula %>"; 
+    </script>
+
+   <script src="/js/telaTest.js"></script>
+</body>
+</html>
+    
+</body>
+</html>

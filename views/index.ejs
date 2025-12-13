@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<%- include('./partials/head_index') %>
+
+    <head>
+
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nexus Flow - Sistema de Notificações</title>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+        <link rel="icon" href="/img/android-chrome-192x192.png" type="image/x-icon">
+
+        <link rel="stylesheet" href="/css/style.css">
+
+
+
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <div class="logo-area">
+
+                <img src="/img/android-chrome-192x192.png" alt="Logo Nexus Flow" class="logo-img">
+                <h1>Nexus Flow</h1>
+
+                <nav>
+                    <a href="inicio" class="active">Início</a>
+
+                </nav>
+            </div>
+            <nav>
+
+            </nav>
+        </header>
+
+        <div id="mainContainer" class="container">
+
+            <div id="perfilCard" class="card perfil hidden">
+                <h1>Nexus Flow</h1>
+                <p class="subtitle">Sistema de Notificações Educacional</p>
+                <h2>Escolha seu perfil</h2>
+                <div class="buttons">
+                    <button class="btn" onclick="mostrarLogin('Aluno')">Aluno</button>
+                    <button class="btn" onclick="mostrarLogin('Adiministrador')">Administrador</button>
+
+                </div>
+            </div>
+
+            <div id="loginCard" class="card login">
+
+                <h2 id="tituloLogin">Login</h2>
+                <p>Digite suas credenciais para acessar</p>
+                <form id="loginForm" action="/index" method="POST">
+                    
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name ="email" placeholder="seu@email.com" value="aluno@nexus.com" required />
+                    
+
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" value="123456" required />
+
+                    
+
+                    <div class="buttons">
+                        
+                        <input type="submit" class="btn"></button>
+                        
+                        <!-- <li><a href="aluno.ejs"></a></li> -->
+
+                    </div>
+                </form>
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+
+
+        <script src="../public/js/script.js"></script>
+    </body>
+
+</html>

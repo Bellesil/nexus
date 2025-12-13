@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <%- include('./partials/head_ocorrencias') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Ocorrências</title>
+    
+    <link rel="stylesheet" href="ocorrencias.css"> 
+    <a href="telaPrinc.Adm.html"></a> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="favicon.ico" alt="Logo da Empresa">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    
+                    <li class="menu-item active"><a href="dashboard.html">Dashboard</a></li>
+                    
+                    <li class="menu-title">Gestão Escolar</li>
+                    <li class="menu-item"><a href="cursos_turmas.html">Cursos e Turmas</a></li>
+                    <li class="menu-item"><a href="cad_usuarios.html">Cadastro de Usuários</a></li>
+                    
+                    <li class="menu-title">Alunos e Frequência</li>
+                    <li class="menu-item"><a href="alunos_busca.html">Buscar Alunos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+      
+        <main class="content-area">
+
+            <div class="page-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px; gap: 10px;">
+                <button id="btn-voltar" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </button>
+                <h1>Gerenciamento de Ocorrências</h1>
+            </div>
+            <section class="card form-ocorrencia">
+    <h2>Registrar Nova Ocorrência</h2>
+    <form id="formNovaOcorrencia">
+        
+        <div class="form-row">
+            <div class="form-group" style="flex-basis: 15%;">
+                <label for="id">ID Ocorrência:</label>
+                <input type="text" id="id" name="id" value="[Automático]" readonly class="input-readonly">
+            </div>
+            
+            <div class="form-group" style="flex-basis: 30%;">
+                <label for="data">Data e Hora:</label>
+                <input type="datetime-local" id="data" name="data" required>
+            </div>
+
+            <div class="form-group" style="flex-basis: 55%;">
+                <label for="aluno">Aluno (Matrícula ou Nome):</label>
+                <input type="text" id="aluno" name="aluno" required placeholder="Digite a matrícula ou nome do aluno">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tipo">Tipo da Ocorrência:</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Selecione o Tipo</option>
+                    <option value="comportamento">Comportamento</option>
+                    <option value="material">Material / Uniforme</option>
+                    <option value="saude">Saúde / Acidente</option>
+                    <option value="atraso">Atraso de Entrada</option>
+                    <option value="saida_antecipada">Saída Antecipada</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="gravidade">Gravidade:</label>
+                <select id="gravidade" name="gravidade" required>
+                    <option value="">Selecione a Gravidade</option>
+                    <option value="baixa">Baixa</option>
+                    <option value="media">Média</option>
+                    <option value="alta">Alta</option>
+                    <option value="critica">Crítica</option>
+                </select>
+            </div>
+            
+            </div>
+        
+        <div class="form-group full-width">
+            <label for="acao">Descrição Detalhada (Ação):</label>
+            <textarea id="acao" name="acao" rows="4" required placeholder="Descreva os fatos, local e as ações tomadas ou necessárias."></textarea>
+        </div>
+        
+        <button type="submit" class="btn-primary">Registrar Ocorrência</button>
+    </form>
+</section>
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+
+
+        </main>
+    </div>
+
+    <script src="../public/js/ocorrencias.js"></script> 
+</body>
+</html>

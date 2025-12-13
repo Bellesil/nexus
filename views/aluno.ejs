@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+     <%- include('./partials/head_aluno') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno</title>
+   <link rel="stylesheet" href="/css/aluno.css">
+
+<link rel="stylesheet" href="/css/aluno.css">
+    <link rel="icon" href="/img/android-chrome-192x192.png" type="image/x-icon">
+    </head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="./img/android-chrome-192x192.png" alt="Logo Nexus Flow" class="logo-img">
+            <h1>Nexus Flow</h1>
+        </div>
+        
+       
+    </header>
+
+    <div class="main-content">
+        <h2>Bem-vindo(a)! </h2>
+
+        <div class="tabs">
+            <button class="tab-button active" data-target="perfil">Meu Perfil</button>
+            <button class="tab-button" data-target="historico">Meu Histórico</button>
+        </div>
+
+        <div id="historico" class="tab-content active">
+            <div class="historico-header">
+                <h3>Minhas Ocorrências Pessoais</h3>
+                <div class="filtro-data">
+                    <label for="selectMesAno">Filtrar por Mês:</label>
+                    <select id="selectMesAno">
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabela-container">
+                <table id="tabelaHistorico">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Tipo</th>
+                            <th>Motivo/Observação</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+
+           
+               
+        
+
+            <p id="mensagemVazio" style="text-align: center; margin-top: 20px; display: none;">
+                🎉 Sem problemas! Nenhuma ocorrência registrada neste período.
+            </p>
+        </div>
+
+        <div id="perfil" class="tab-content">
+            <h3>Seu Cartão de Status Pessoal</h3> 
+            <div class="perfil-card">
+                <div class="perfil-header">
+                    <img src="./IMG/2.jpg" alt="Foto do Aluno" class="foto-aluno">
+                    <div>
+                         <p class="nome-aluno">Maria Clara Cardoso </p> 
+                        <p class="matricula-aluno">Matrícula: A00123</p>
+                    </div>
+                </div>
+
+                <div class="dados-secao">
+                    <h4>Informações Pessoais</h4>
+                    <p><strong>CPF:</strong> 123.456.789-00</p>
+                    <p><strong>Data de Nasc.:</strong> 15/05/2005</p>
+                    <p><strong>Sexo:</strong> Feminino</p>
+                    <p><strong>E-mail:</strong> <span id="perfilEmail">juju.mari@gmail.com</span></p>
+                    <p><strong>Telefone:</strong> <span id="perfilTelefone">(11) 98765-4321</span></p>
+                     <p><strong>Endereço:</strong> <span id="perfilTelefone">Rua Aperecida do Sul,30, Jardim Metanopilis- Salvador,BA</span></p>
+                      <p><strong>CEP:</strong> <span id="perfilTelefone">00000-000</span></p>
+
+                </div>
+
+                <div class="dados-secao">
+                    <h4>Filiação</h4>
+                    <p><strong>Nome do Pai:</strong> Ricardo Cardoso </p>
+                    <p><strong>Telefone do Pai:</strong> (11) 9945-6753</p>
+                    <p><strong>Nome da Mãe:</strong> Maria Aperecida Cardoso</p>
+                    <p><strong>Telefone Contato:</strong> (11) 9912-9345</p>
+                </div>
+
+                <div class="dados-secao">
+                    <h4>Dados Escolares</h4>
+                    <p><strong>Curso:</strong> Ensino Médio</p>
+                    <p><strong>Turma:</strong> 2º Ano B - EM</p>
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+
+<title>Botão WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+    <style>
+        .whatsapp-link {
+            position: fixed ;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #7492c9;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 1px 1px 2px #888;
+            z-index: 1000;
+            text-decoration: none;
+}
+
+        .whatsapp-link .fa-whatsapp {
+   
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+   
+    <a href="https://api.whatsapp.com/send?phone=55[DDD][SEU_NUMERO]" target="_blank" class="whatsapp-link">
+        <i class="fa fa-whatsapp"></i>
+    </a>
+   
+
+    <script>
+        const dadosHistorico = <%- JSON.stringify(dados.ocorrencias) %>
+    </script>
+   
+    <script src="/js/aluno.js"></script>
+
+
+</body>
+</html>
+
+
+
+
+

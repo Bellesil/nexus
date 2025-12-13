@@ -1,0 +1,139 @@
+/* --- Variáveis de Cores (Opcional, mas recomendado para consistência) --- */
+:root {
+    --cor-primaria: #4c3b7f; /* Cor do botão "Acessar Meu Painel" */
+    --cor-secundaria: #9e91c7; /* Cor de destaque suave (lavanda/roxo claro) */
+    --cor-fundo: #c7c2e3; /* Fundo levemente branco/lavanda */
+    --cor-texto: #333;
+    --primary-color: #4c3b7f; /* Cor Primária (Roxo) */
+    --gradient-button: linear-gradient( #393e6d); /* Exemplo de gradiente */
+}
+
+
+/* --- Layout da Página --- */
+body {
+    background-color: var(--cor-fundo);
+    font-family: 'Arial', sans-serif; /* Use a fonte real do seu projeto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* --- Estilo da Caixa de Cadastro --- */
+.container-cadastro {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    max-width: 400px;
+    width: 100%;
+}
+
+.container-cadastro h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 5px;
+    font-size: 28px;
+}
+
+.container-cadastro p {
+    color: var(--cor-texto);
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* --- Estilo dos Campos de Formulário --- */
+.campo-form {
+    margin-bottom: 20px;
+}
+
+.campo-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+}
+
+.campo-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.campo-form input:focus {
+    border-color: var(--cor-secundaria); /* Destaque suave no foco */
+    outline: none;
+}
+
+/* --- Estilo dos Botões (Consistente com sua imagem) --- */
+/* Container para alinhar e espaçar múltiplos botões (Novo) */
+.buttons {
+    margin-top: 25px; 
+    display: flex; /* Permite que os botões fiquem lado a lado */
+    justify-content: center; /* Centraliza os botões horizontalmente */
+    gap: 10px; /* Espaço entre os botões */
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha em telas menores */
+}
+
+/* Estilo Base dos Botões (Substitui e Aprimora o antigo .btn) */
+.btn {
+    /* O display: block e width: 100% devem ser gerenciados pelo flex-basis ou
+       pela estrutura HTML se você quiser que eles fiquem lado a lado no .buttons.
+       Se você quer que eles preencham 100% do container como antes, remova 'gap' e 'justify-content' do .buttons.
+       Aqui, mantemos 'width: 100%' para que preencham o espaço disponível, seguindo o .buttons. */
+    
+    width: 100%; /* Permite que o botão se estique */
+    max-width: 250px; /* Adicionado um max-width para botões em linha ficarem mais bonitos */
+    padding: 15px; /* Aumentou o padding/altura */
+    border: none;
+    border-radius: 8px; /* Cantos um pouco mais arredondados */
+    font-size: 1.1em; /* Tamanho de fonte maior (relativo) */
+    font-weight: 600; /* Negrito */
+    cursor: pointer;
+    
+    /* NOVO: Fundo com Gradiente (O gradiente deve ser definido em :root como --gradient-button) */
+    background: var(--gradient-button); 
+    color: white;
+    
+    transition: 0.3s;
+    
+    /* NOVO: Sombra destacada */
+    box-shadow: 0 4px 10px rgba(75, 61, 189, 0.4); 
+}
+
+
+/* Estilo Secundário (Novo) */
+.btn-secondary {
+    background: none;
+    color: var(--primary-color); /* NOVO: Cor do texto vinda da variável */
+    border: 2px solid var(--primary-color); /* NOVO: Borda colorida */
+    box-shadow: none; /* Remove a sombra padrão */
+}
+
+/* Hover do Secundário (Novo) */
+.btn-secondary:hover { 
+    background-color: var(--primary-color); 
+    color: white; /* Inverte as cores no hover */
+}
+
+/* --- Link Fazer Login --- */
+.link-login {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--cor-texto);
+}
+
+.link-secundario {
+    color: var(--cor-secundaria); /* Cor de destaque suave */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-secundario:hover {
+    text-decoration: underline;
+}

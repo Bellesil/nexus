@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+     <%- include('./partials/head_telaPrincAdm') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro de Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/telaPrincAdm.css">
+    <link rel="icon" href="/img/android-chrome-192x192.png" type="image/x-icon">
+    <li ><a href="/cadUsuarios"></a></li>
+    
+
+</head>
+<body>
+
+    
+    <div class="navbar">
+        <div class="logo">
+         <img src="/img/android-chrome-192x192.png" alt="Logo Nexus Flow" class="logo-img">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    <li class="menu-item active"><a href="/telaPrincAdm">Dashboard</a></li>
+                    
+                    <li class="menu-title">Gestão Escolar</li>
+                      <li class="menu-item"><a href="/cursosTurmas">Cursos e Turmas</a></li>
+                    <li class="menu-item"><a href="/cadUsuario">Cadastro de Usuários</a></li>
+                 
+                    <li class="menu-title">Alunos e Frequência</li>
+                    <li class="menu-item"><a href="/alubusca">Buscar Alunos</a></li>
+               
+                </ul>
+            </nav>
+        </aside>
+
+
+        <main class="content">
+            <h2>Visão Geral do Sistema</h2>
+            
+            <div id="card-total-alunos" class="stats-cards">
+                <div class="card aluno-total">
+                    <h3>Total de Alunos</h3>
+                    <p class="data-value">1250</p>
+                  <a href="/alubusca"><small>Em todas as turmas ativas</small></a> 
+                </div>
+
+                <div id="card-turmas-ativas" class="card turmas-ativas">
+                    <h3>Turmas Ativas</h3>
+                    <p class="data-value">45</p>
+                  <a href="/cursosTurmas"><small>Ver Cursos e Turmas &raquo;</small></a>
+                </div>
+
+                <div id="card-atrasos" class="card ocorrencias">
+                    <h3>Atrasos na Semana</h3>
+                    <p class="data-value highlight">32</p>
+                    <a href=" ocorrencias_listagem.html?filtro=atrasos"><small>Inclui Atrasos e Saídas Antecipadas</small></a>
+                </div>
+
+                <div id="card-alunos-risco" class="card risco">
+                    <h3>Alunos em Risco</h3>
+                    <p class="data-value alert">15</p>
+                  <a href="relatorios_html?tipo=risco"><small>Alto índice de faltas nos últimos 30 dias</small></a>
+                </div>
+            </div>
+
+           <div class="recent-activity">
+    <h3 class="activity-title">Atividade Recente e Notificações</h3>
+    <ul class="activity-list">
+        <li class="activity-item type-standard">
+            <span class="activity-time">[01/10 10:30]</span> 
+            Saída antecipada registrada para 
+            <strong>Lucas M.</strong> (3º Ano A).
+        </li>
+        
+        <li class="activity-item type-warning">
+            <span class="activity-time">[01/10 07:45]</span> 
+            <strong>Atraso</strong> de <strong>Maria S.</strong> (1º Ano B).
+        </li>
+        
+        <li class="activity-item type-success">
+            <span class="activity-time">[30/09 15:00]</span> 
+            Nova turma "<strong>4º Ano Técnico</strong>" criada com sucesso.
+        </li>
+        
+        <li class="activity-item type-critical">
+            <span class="activity-time">[29/09 09:00]</span> 
+            Aluno <strong>Pedro H.</strong> atingiu limite de faltas. 
+            <span class="action-required">Ação Necessária.</span>
+        </li>
+    </ul>
+</div>
+
+        </main>
+
+
+
+
+
+
+
+
+
+    </div>
+
+    </body>
+</html>

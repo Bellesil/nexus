@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <%- include('./partials/head_cadnovaTurma') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Nova Turma - Nexus Flow Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="telaPrinc.Adm.css">
+    <link rel="stylesheet" href="cadnovaTurma.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="/img/android-chrome-192x192.png" alt="Logo da Empresa">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    
+                    <li class="menu-item"><a href="/telaPrincAdm"><i class="fas fa-home menu-icon"></i> Dashboard</a></li> 
+                    
+                    <li class="menu-title">Gestão Escolar</li>
+                    
+                    <li class="menu-item active"><a href="cursosTurmas.ejs"><i class="fas fa-graduation-cap menu-icon"></i> Cursos e Turmas</a></li>
+                    
+                    <li class="menu-item"><a href="cadUsuarios.ejs"><i class="fas fa-users menu-icon"></i> Cadastro de Usuários</a></li>
+                    
+                    <li class="menu-title">Alunos e Frequência</li>
+                    <li class="menu-item"><a href="alubusca.ejs"><i class="fas fa-search menu-icon"></i> Buscar Alunos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+    
+        <main class="content">
+            <div class="page-header">
+                <button class="btn-back" onclick="window.history.back()">
+                    
+                    <i class="fas fa-arrow-left"></i> Voltar para Turmas
+                </button>
+                <h2>Cadastrar Nova Turma</h2>
+            </div>
+            
+            <div class="form-container">
+                <div class="card-header">
+                    Detalhes da Turma
+                </div>
+                  <form id="formNovaTurma" action="/turmas" method="POST"> 
+                    
+                    <div class="form-group">
+                        <label for="nomeTurma">Nome da Turma <span class="required">*</span></label>
+                        <input type="text" id="nomeTurma" name="nomeTurma" class="input-text" placeholder="Ex: 1º Ano A" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nivelEnsino">Nível de Ensino <span class="required">*</span></label>
+                            <select id="nivelEnsino" name="nivelEnsino" class="input-select" required>
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="fundamental1">Fundamental I</option>
+                                <option value="fundamental2">Fundamental II</option>
+                                <option value="medio">Ensino Médio</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="turno">Turno <span class="required">*</span></label>
+                            <select id="turno" name="turno" class="input-select" required>
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="matutino">Matutino</option>
+                                <option value="vespertino">Vespertino</option>
+                                <option value="noturno">Noturno</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="professor">Professor(a) Responsável <span class="required">*</span></label>
+                        <select id="professor" name="professor" class="input-select" required>
+                            <option value="" disabled selected>Selecione o Professor(a)...</option>
+                            <option value="maria">Maria da Silva</option>
+                            <option value="ana">Ana Lúcia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vagas">Vagas Máximas</label>
+                            <input type="number" id="vagas" name="vagas" class="input-text" value="30" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="anoLetivo">Ano Letivo <span class="required">*</span></label>
+                            <select id="anoLetivo" name="anoLetivo" class="input-select" required>
+                                <option value="2025" selected>2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status da Turma:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="statusAtiva" name="status" value="ativa" checked>
+                            <label for="statusAtiva">Ativa</label>
+                            <input type="radio" id="statusInativa" name="status" value="inativa">
+                            <label for="statusInativa">Inativa</label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        
+                        <button type="submit" class="btn-action primary-update-btn">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                        
+                        <button type="submit" class="btn-action primary-add-btn">
+                            <i class="fas fa-save"></i> Cadastrar Turma
+                        </button>
+                        
+                        
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div> 
+    </body>
+</html>

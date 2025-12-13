@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <%- include('./partials/head_alubusca') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro de Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/telaPrincAdm.css">
+    <link rel="stylesheet" href="/css/alubusca.css">
+    <a href="/cadUsuarios"></a>
+
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="/img/android-chrome-192x192.png" alt="Logo da Empresa">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    <li class="menu-item" data-page="telaPrinc.Adm.html"><a href="/telaPrincAdm">Dashboard</a></li>
+                    <li class="menu-title">Gestão Escolar</li>
+                    <li class="menu-item" data-page="cursos_turmas.html"><a href="/cursosTurmas">Cursos e Turmas</a></li>
+                    <li class="menu-item" data-page="usuarios_cadastro.html"><a href="/cadUsuario">Cadastro de Usuários</a></li>
+                    <li class="menu-title">Alunos e Frequência</li>
+                    <li class="menu-item active" data-page="alunos_busca.html"><a href="/alubusca">Buscar Alunos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <main class="content-wrapper">
+            
+            <div class="content-container">
+
+                <h1>Alunos</h1> 
+                <div id="filter-section" class="filter-controls">
+                    <input type="text" id="search-input" placeholder="Buscar por Nome, Matrícula ou Turma">
+                    <select id="turma-filter">
+                        <option value="">Todas as Turmas</option>
+                    </select>
+                    <button id="apply-filters">Aplicar Filtros</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="alunos-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nome do Aluno</th>
+                                <th>Turma</th>
+                                <th>Status</th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody id="alunos-table-body">
+                            <tr>
+                                <td colspan="5">Carregando dados dos alunos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="pagination-controls">
+                </div>
+
+            </div> </main> </div> <script src="/js/alubusca.js"></script>
+</body>
+</html>

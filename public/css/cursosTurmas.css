@@ -1,0 +1,382 @@
+:root {
+    /* VARIÁVEIS UNIFICADAS com o padrão roxo/azul */
+    --primary-color: #6f42c1; /* Roxo Principal */
+    --primary-dark: #563d7c; /* Roxo Escuro para Sidebar e Destaques */
+    --secondary-color: #007bff; /* AZUL DE DESTAQUE (Padrão da Imagem 1) */
+    --danger-color: #dc3545; /* Vermelho para inativo/erro */
+    --text-color: #333;
+    --text-light: #f1f1f1;
+    --light-gray: #f4f4f9; /* Fundo Leve */
+}
+
+/* Garante que padding e border sejam incluídos DENTRO do width e height */
+* {
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+    margin: 0;
+    
+    /* CORREÇÃO CRÍTICA CONTRA TELA CORTADA */
+    overflow-x: hidden; /* IMPEDE A ROLAGEM HORIZONTAL */
+    width: 100%;       /* Garante que ocupe a largura total */
+}
+
+/* -------------------------------------------------- */
+/* 1. NAVBAR (Barra de Navegação Superior) - CORRIGIDO */
+/* -------------------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--primary-color); 
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.navbar .logo img {
+    height: 40px; 
+    width: 40px; 
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px;
+}
+
+.navbar .user-info {
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar .user-info a {
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid white;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.navbar .user-info a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* -------------------------------------------------- */
+/* 2. Layout Principal (Sidebar/Main Content) - CORRIGIDO */
+/* -------------------------------------------------- */
+.main-layout {
+    /* CHAVE PARA ORGANIZAR SIDEBAR E CONTEÚDO LADO A LADO */
+    display: flex; 
+    /* Ajustado para calc(100vh - altura do navbar) para evitar barra de rolagem vertical indesejada,
+       mas mantendo a funcionalidade de Flexbox. */
+    min-height: calc(100vh - 70px); 
+}
+
+.content {
+    /* Garante que o conteúdo use todo o espaço restante após a sidebar */
+    flex-grow: 1; 
+    padding: 30px;
+}
+
+
+.sidebar {
+    width: 250px;
+    background-color: var(--primary-dark); /* Roxo Escuro */
+    color: var(--text-light);
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-size: 0.85em;
+    color: #a0a0a0; /* Cinza claro para títulos */
+    padding: 15px 20px 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.menu-item a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-light);
+    transition: background-color 0.3s;
+    border-left: 5px solid transparent;
+}
+
+.menu-item a:hover {
+    background-color: #6a5a87; /* Roxo um pouco mais claro no hover */
+}
+
+.menu-item.active a {
+    background-color: var(--primary-color); /* Roxo Principal para ativo */
+    border-left-color: var(--secondary-color); /* Azul de Destaque na borda */
+    font-weight: 700;
+}
+
+
+
+/* -------------------------------------------------- */
+/* Header e Botões de Ação */
+/* -------------------------------------------------- */
+
+/* -------------------------------------------------- */
+/* Header e Botões de Ação */
+/* -------------------------------------------------- */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.btn-action {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* A LINHA CORRIGIDA PARA REMOVER O SUBINHADDO: */
+    text-decoration: none; 
+}
+
+.primary-add-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-add-btn:hover {
+    background-color: #5a3699; 
+}
+
+/* ... o resto do CSS permanece o mesmo ... */
+
+.description-hint {
+    margin: 10px 0 20px 0;
+    color: #666;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* -------------------------------------------------- */
+/* Barra de Ação (Busca e Filtro) */
+/* -------------------------------------------------- */
+
+.action-bar {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    align-items: center; 
+}
+
+.search-box {
+    position: relative;
+    flex-grow: 1; 
+    display: flex; 
+}
+.search-box .fas.fa-search {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+.input-search {
+    width: 100%;
+    padding: 10px 10px 10px 40px; 
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.filter-box {
+    display: flex;
+    align-items: center; 
+    gap: 8px; 
+    flex: 0 0 auto; 
+}
+
+.filter-box label {
+    white-space: nowrap; 
+    margin: 0;
+}
+
+.input-select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------- */
+/* Layout GRID (Simplificado e Robusto) */
+/* -------------------------------------------------- */
+.turmas-grid {
+    display: grid; 
+    /* Padrão: 3 Colunas com espaçamento de 20px */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    margin-top: 20px;
+}
+
+/* -------------------------------------------------- */
+/* Estilo do Card (Turma) */
+/* -------------------------------------------------- */
+
+.turma-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    border-left: 5px solid var(--primary-color); 
+    overflow: hidden;
+    cursor: pointer; 
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column; 
+}
+
+.turma-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+}
+
+.turma-card.inativa {
+    border-left-color: var(--danger-color); 
+    opacity: 0.7; 
+}
+
+.turma-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.turma-title {
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.turma-course-tag {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+.turma-course-tag.secundaria {
+    /* CORRIGIDO: Agora usa o amarelo para secundária (Destacado na Imagem 2 original) */
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.turma-body {
+    padding: 15px;
+    flex-grow: 1; 
+}
+
+.turma-body p {
+    margin: 8px 0;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+}
+
+.turma-body i {
+    color: var(--primary-color);
+    margin-right: 8px;
+    width: 20px; 
+    text-align: center;
+}
+
+.turma-footer {
+    padding: 10px 15px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    background-color: var(--light-gray);
+}
+
+.btn-small-action {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.btn-small-action:hover {
+    background-color: #5a3699;
+}
+
+/* -------------------------------------------------- */
+/* Responsividade do Grid e Barra de Ação */
+/* -------------------------------------------------- */
+@media (max-width: 1200px) {
+    /* Em telas de laptop menores, usa 2 colunas */
+    .turmas-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* Em telas de tablet e celular, usa 1 coluna */
+    .turmas-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Garante que o input de busca e o filtro fiquem um abaixo do outro */
+    .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    /* Garante que a busca e o filtro ocupem 100% da largura */
+    .search-box, .filter-box {
+        width: 100%; 
+    }
+    
+    /* Alinha o "Status:" à esquerda e o seletor à direita */
+    .filter-box {
+        justify-content: space-between; 
+    }
+}

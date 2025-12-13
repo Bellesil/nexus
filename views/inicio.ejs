@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<%- include('./partials/head_inicio') %>
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nexus Flow - Controle de Frequência Escolar e Gestão</title>
+        <link rel="stylesheet" href="../public/css/inicio.css">
+        <link rel="icon" href="/IMG/android-chrome-192x192.png" type="image/x-icon">
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <div class="logo-area">
+                <img src="./IMG/android-chrome-192x192.png" alt="Logo Nexus Flow" class="logo-img">
+                <h1>Nexus Flow</h1>
+            </div>
+            <nav>
+                <a href="#hero" class="active">Início</a>
+                <a href="#acesso">Acesso</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="hero" class="hero-section">
+                <div class="hero-content">
+                    <h2>Seu Fluxo de Gestão Disciplinar, Otimizado.</h2>
+                    <p> O jeito mais intuitivo e seguro de registrar, monitorar e comunicar sobre entradas, saídas e
+                        atrasos dos seus alunos.</p>
+                    <div class="hero-actions">
+                        <button id="btnAcesso" class="btn-primary" onclick="window.location.href='#acesso'">Acessar Meu
+                            Painel</button>
+                        <a href="#sobre" class="btn-secondary">Saber Mais</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="./IMG/oficce.png" alt="Ilustração de alunos e gestores interagindo com o sistema"
+                        class="ilustracao-principal">
+                </div>
+            </section>
+
+
+            <section id="sobre" class="recursos-section">
+                <div class="hero-content">
+                    <h2>O Sistema: Inteligência e Comunicação</h2>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/relogio.gif" alt="Ícone de Relógio">
+                    </div>
+                    <h3>Controle de Frequência Inteligente</h3>
+                    <p>Monitore atrasos e saídas antecipadas em tempo real. Aumente a eficiência em 30% no primeiro ano
+                        de operação.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/mensagem.gif" alt="Ícone de Notificação">
+                    </div>
+                    <h3>Comunicação Automatizada</h3>
+                    <p>Reduza em 15% a necessidade de comunicação manual. Notificações automáticas para pais e alunos
+                        sobre ocorrências.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/escudo.gif" alt="Ícone de Segurança">
+                    </div>
+                    <h3>Segurança e Intuitividade</h3>
+                    <p>Uma experiência de uso responsiva e segura, garantindo a proteção dos dados de login e histórico
+                        dos alunos.</p>
+                </div>
+            </section>
+            <section id="gestao" class="recursos-section"
+                style="background-color: var(--cor-fundo-claro); padding-top: 80px;">
+                <div class="hero-content">
+                    <h2>Gestão de Dados, Controle e Otimização.</h2>
+                    <p>O painel de administrador foi feito para simplificar o fluxo de trabalho e garantir o controle
+                        completo sobre o ambiente escolar.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/Usuario.png" alt="Ícone de Usuários">
+                    </div>
+                    <h3>Gerenciamento de Usuários</h3>
+                    <p>Cadastre, edite ou remova contas de alunos, pais e professores com facilidade, mantendo os dados
+                        sempre atualizados.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/relatorio.png" alt="Ícone de Relatório">
+                    </div>
+                    <h3>Monitoramento de Dados</h3>
+                    <p>Visualize relatórios de ocorrências e desempenho, identificando tendências e tomando decisões
+                        baseadas em dados concretos.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/protecao-de-dados.png" alt="Ícone de Segurança">
+                    </div>
+                    <h3>Segurança e Permissões</h3>
+                    <p>Defina permissões e garanta a segurança das informações. Você tem o controle sobre quem acessa o
+                        quê no sistema.</p>
+                </div>
+            </section>
+            <section id="aluno-pais" class="recursos-section" style="padding-top: 80px;">
+                <div class="hero-content">
+                    <h2>Área do Aluno e Pais: Transparência e Proximidade.</h2>
+                    <p>Acompanhamento escolar pensado para promover a transparência e o engajamento familiar na jornada
+                        educacional.</p>
+                </div>
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/boletim.png" alt="Ícone de Boletim">
+                    </div>
+                    <h3>Boletim e Histórico</h3>
+                    <p>Visualize o desempenho acadêmico, notas e histórico de frequência em tempo real. Sem surpresas,
+                        com total clareza.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/agenda.png" alt="Ícone de Agenda">
+                    </div>
+                    <h3>Agenda de Eventos</h3>
+                    <p>Acesso fácil ao calendário escolar, datas de provas, tarefas e eventos importantes, tudo em um só
+                        lugar para organização.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <div class="ilustracao">
+                        <img src="./IMG/conversando.png" alt="Ícone de Mensagem Direta">
+                    </div>
+                    <h3>Comunicação com a Escola</h3>
+                    <p>Receba comunicados da escola e acompanhe o histórico de ocorrências de forma organizada e com
+                        total transparência.</p>
+                </div>
+                <div style="text-align: center; margin-top: 50px; width: 100%;">
+                </div>
+            </section>
+            <section id="acesso" class="acesso-section">
+                <h2>Faça Seu Login</h2>
+                <p>Selecione seu perfil para acessar o sistema Nexus Flow.</p>
+                <div class="hero-actions" style="justify-content: center; gap: 20px;">
+                    <button class="btn-primary" onclick="window.location.href='index'">Acesso Aluno/Admin</button>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer-section">
+            <p>&copy; 2025 Nexus Flow. Plataforma de Gestão Escolar.</p>
+        </footer>
+
+    </body>
+
+</html>

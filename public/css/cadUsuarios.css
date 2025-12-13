@@ -1,0 +1,356 @@
+/* Variáveis de Cor para facilitar a mudança global */
+:root {
+    --primary-color: #6f42c1;    /* Roxo Principal */
+    --primary-dark: #563d7c;     /* Roxo Escuro para Sidebar e Destaques */
+    --secondary-color: #007bff;  /* Azul de Destaque */
+    --background-light: #f8f9fa; /* Fundo Leve */
+    --text-color: #333;
+    --text-light: #f1f1f1;
+}
+
+/* Estilos Globais e Tipografia */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    min-height: 100vh;
+    /* CORREÇÃO: Removido display:flex, justify-content, etc. para permitir layout lateral */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1 {
+    color: #5d3d8a;
+    border-bottom: 2px solid #5d3d8a;
+    padding-bottom: 10px;
+}
+
+/* -------------------------------------------------- */
+/* 1. LAYOUT ESTRUTURAL (Garante a posição correta dos elementos) */
+/* -------------------------------------------------- */
+
+/* Fixa a barra superior e define altura */
+/* Fixa a barra superior e define altura */
+/* -------------------------------------------------- */
+/* 1. LAYOUT ESTRUTURAL (CORREÇÃO DA BARRA SUPERIOR) */
+/* -------------------------------------------------- */
+
+/* Fixa a barra superior e define altura */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* REVERTIDO: Ocupa a largura total da tela */
+    height: 60px; 
+    z-index: 1000;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura de 100% */
+
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 20px;
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    
+    /* ADICIONAL: Garante que o conteúdo não vaze em telas estreitas */
+    min-width: 320px; /* Um mínimo de largura segura */
+}
+
+/* -------------------------------------------------- */
+/* 2. LAYOUT PRINCIPAL E CONTENT-WRAPPER (MANTENDO AS CORREÇÕES) */
+/* -------------------------------------------------- */
+
+/* Container que coloca menu e conteúdo lado a lado */
+.main-layout {
+    display: flex;
+    margin-top: 60px; /* Empurra o layout principal para baixo da Navbar fixa */
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    
+    /* ADICIONAL: EVITA BARRA DE ROLAGEM GERAL DESNECESSÁRIA */
+    overflow-x: hidden; 
+}
+
+/* Área de Conteúdo Principal */
+.content-wrapper {
+    /* CORREÇÃO DO ESPAÇO: Margem que empurra o conteúdo para o lado do menu */
+    margin-left: 250px; 
+    
+    /* CORREÇÃO DO VAZAMENTO: Garante que a área não transborde */
+    width: calc(100% - 250px);
+    box-sizing: border-box; 
+    max-width: calc(100% - 250px);
+    
+    /* Zera o espaço entre o menu e o formulário */
+    padding: 0; 
+}
+
+/* -------------------------------------------------- */
+/* 2. CENTRALIZAÇÃO DO CONTEÚDO E CONTROLE DE OVERFLOW */
+/* -------------------------------------------------- */
+
+/* Container Principal do Conteúdo */
+.content-container {
+    /* CORREÇÃO DA CENTRALIZAÇÃO: O 'auto' centraliza horizontalmente na área disponível */
+    margin: 20px auto; 
+    
+    /* CORREÇÃO DO VAZAMENTO: Garante que o padding não quebre o max-width */
+    box-sizing: border-box;
+    
+    max-width: 1200px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* -------------------------------------------------- */
+/* 3. NAVBAR E SIDEBAR (Mantidos com o estilo desejado) */
+/* -------------------------------------------------- */
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.navbar .logo img {
+    height: 40px; 
+    width: 40px; 
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px; 
+}
+
+.navbar .user-info {
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar .user-info a {
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid white;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.navbar .user-info a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+    
+    /* FIXA O MENU */
+    position: fixed; 
+    top: 60px; 
+    left: 0;
+    height: calc(100vh - 60px); 
+    z-index: 900;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-size: 0.85em;
+    color: #a0a0a0;
+    padding: 15px 20px 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.menu-item a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-light);
+    transition: background-color 0.3s;
+    border-left: 5px solid transparent;
+}
+
+.menu-item a:hover {
+    background-color: #6a5a87;
+}
+
+.menu-item.active a {
+    background-color: var(--primary-color);
+    border-left-color: var(--secondary-color);
+    font-weight: 700;
+}
+
+/* -------------------------------------------------- */
+/* 4. ESTILOS DE FORMULÁRIO (Mantidos Inalterados) */
+/* -------------------------------------------------- */
+
+/* Estilo do Formulário */
+#userRegistrationForm {
+    margin-top: 20px;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px; 
+    
+}
+
+legend {
+    font-weight: bold;
+    color: #5d3d8a;
+    padding: 0 10px;
+    font-size: 1.1em;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px; 
+    flex-grow: 1; 
+    min-width: 200px;
+}
+
+/* Classes para controlar a largura dos campos */
+.form-group.half-width {
+    /* CORREÇÃO: Adicionado box-sizing para evitar quebrar o layout interno */
+    box-sizing: border-box; 
+    flex-basis: calc(50% - 15px);
+}
+
+.form-group.third-width {
+    /* CORREÇÃO: Adicionado box-sizing para evitar quebrar o layout interno */
+    box-sizing: border-box; 
+    flex-basis: calc(33.333% - 15px);
+}
+
+.form-group.two-thirds-width {
+    /* CORREÇÃO: Adicionado box-sizing para evitar quebrar o layout interno */
+    box-sizing: border-box; 
+    flex-basis: calc(66.666% - 15px);
+}
+
+/* Estilo dos Rótulos (Labels) */
+label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Estilo dos Inputs e Selects */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="tel"],
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+input:focus, select:focus {
+    border-color: #7a52aa; 
+    outline: none;
+    box-shadow: 0 0 5px rgba(93, 61, 138, 0.3);
+}
+
+/* Estilos dos Botões */
+.button-group {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn-primary {
+    background-color: #5d3d8a; 
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #7a52aa;
+}
+
+.btn-secondary {
+    background-color: #bbb; 
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #a0a0a0;
+}
+
+/* Responsividade (Mantida Inalterada) */
+@media (max-width: 768px) {
+    .content-container {
+        padding: 20px 15px;
+        box-shadow: none;
+    }
+    
+    fieldset {
+        gap: 10px;
+    }
+
+    .form-group,
+    .form-group.half-width,
+    .form-group.third-width,
+    .form-group.two-thirds-width {
+        flex-basis: 100%;
+        min-width: unset;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Classes para alternar visibilidade */
+.hidden {
+    display: none;
+}

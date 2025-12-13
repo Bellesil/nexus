@@ -1,0 +1,277 @@
+/*
+ * Arquivo: telaPrinc.Adm.css (Tema Roxo/Azul Profundo)
+ * Estilização para o Dashboard Principal do Administrador
+ */
+
+/* Variáveis de Cor para facilitar a mudança global */
+:root {
+    --primary-color: #6f42c1; /* Roxo Principal */
+    --primary-dark: #563d7c; /* Roxo Escuro para Sidebar e Destaques */
+    --secondary-color: #007bff; /* Azul de Destaque */
+    --background-light: #f8f9fa; /* Fundo Leve */
+    --text-color: #333;
+    --text-light: #f1f1f1;
+}
+
+/* * Correção Crítica para o Box Model: 
+ * Garante que padding e border não aumentem o tamanho total do elemento, 
+ * prevenindo o overflow.
+ */
+* {
+    box-sizing: border-box; 
+}
+
+/* Estilos Globais e Tipografia */
+body {
+    font-family: 'Roboto', sans-serif;
+    /* CORREÇÃO CHAVE: Impede a rolagem horizontal causada por elementos estourando */
+    overflow-x: hidden; 
+    
+    /* CORREÇÃO: Remove propriedades que forçavam a largura a seguir o conteúdo estourado */
+    /* width: fit-content; REMOVIDO */
+    
+    min-width: 100%;
+    margin: 0; /* Garante que não haja margem padrão no body */
+    padding: 0;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* -------------------------------------------------- */
+/* 1. NAVBAR (Barra de Navegação Superior) */
+/* -------------------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--primary-color); 
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: 100%; 
+    
+    /* Removendo a tentativa de fixação 'sticky', pois estava tentando acompanhar o body estourado */
+    /* position: sticky; REMOVIDO */
+    /* left: 0; REMOVIDO */
+    /* right: 0; REMOVIDO */
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.navbar .logo img {
+    height: 40px; 
+    width: 40px; 
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px;
+}
+
+.navbar .user-info {
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar .user-info a {
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid white;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.navbar .user-info a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* -------------------------------------------------- */
+/* 2. LAYOUT PRINCIPAL (Sidebar + Conteúdo) */
+/* -------------------------------------------------- */
+.main-layout {
+    display: flex;
+    min-height: calc(100vh - 60px); 
+    
+    /* CORREÇÃO CHAVE: Permite que o Flexbox controle a largura total */
+    /* width: fit-content; REMOVIDO */
+    /* min-width: 100%; REMOVIDO, pois o body já garante 100% e evita conflitos */
+}
+
+
+/* -------------------------------------------------- */
+/* 3. SIDEBAR (Menu Lateral) */
+/* -------------------------------------------------- */
+.sidebar {
+    width: 250px;
+    background-color: var(--primary-dark); /* Roxo Escuro */
+    color: var(--text-light);
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-size: 0.85em;
+    color: #a0a0a0; /* Cinza claro para títulos */
+    padding: 15px 20px 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.menu-item a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-light);
+    transition: background-color 0.3s;
+    border-left: 5px solid transparent;
+}
+
+.menu-item a:hover {
+    background-color: #6a5a87; /* Roxo um pouco mais claro no hover */
+}
+
+.menu-item.active a {
+    background-color: var(--primary-color); /* Roxo Principal para ativo */
+    border-left-color: var(--secondary-color); /* Azul de Destaque na borda */
+    font-weight: 700;
+}
+
+
+/* -------------------------------------------------- */
+/* 4. CONTEÚDO PRINCIPAL (Dashboard) */
+/* -------------------------------------------------- */
+.content {
+    flex-grow: 1; 
+    padding: 30px;
+    /* Opcional: Garante que o conteúdo não force a largura além do necessário */
+    min-width: 0; 
+}
+
+.content h2 {
+    color: var(--primary-color); /* Roxo Principal */
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* -------------------------------------------------- */
+/* 5. STATS CARDS (Cartões de Estatísticas) */
+/* -------------------------------------------------- */
+
+
+/* Para indicar visualmente que o card é clicável */
+.card {
+    cursor: pointer; 
+    transition: all 0.2s ease-in-out; /* Dá um efeito suave de animação */
+}
+
+/* Opcional: Efeito ao passar o mouse */
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    transform: translateY(-5px); /* Eleva o card levemente */
+}
+
+
+
+.stats-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    /* CORREÇÃO: Permite que os cards quebrem linha e não forcem o container */
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    flex: 1; 
+    /* min-width: 200px é um bom valor para responsividade, mantido. */
+    min-width: 200px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-bottom: 4px solid var(--primary-color); /* Destaque sutil */
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    font-size: 1em;
+    text-transform: uppercase;
+}
+
+.data-value {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 5px 0 10px;
+    color: var(--text-color);
+}
+
+.data-value.highlight {
+    color: #ffc107; /* Amarelo/Laranja para destaque (Atrasos) */
+}
+
+.data-value.alert {
+    color: #dc3545; /* Vermelho para alerta (Risco) */
+}
+
+.card small {
+    display: block;
+    color: var(--secondary-color); /* Azul para links/informações secundárias */
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------- */
+/* 6. ATIVIDADE RECENTE */
+/* -------------------------------------------------- */
+.recent-activity {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.recent-activity h3 {
+    color: var(--primary-color);
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.recent-activity ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recent-activity li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95em;
+}
+
+.recent-activity li:last-child {
+    border-bottom: none;
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+ <%- include('./partials/head_gerenciamentoTurmas') %>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Turma 1º Ano A - Nexus Flow Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="telaPrincAdm.css"> 
+    <link rel="stylesheet" href="gerenciamentoTurmas.css"> 
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="/img/android-chrome-192x192.png" alt="Logo da Empresa">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    <li class="menu-item"><a href="/telaPrincAdm">Dashboard</a></li>
+                    
+                    <li class="menu-title">Gestão Escolar</li>
+                    <li class="menu-item"><a href="/cursosTurmas">Cursos e Turmas</a></li>
+                    <li class="menu-item active"><a href="/cursosTurmas">Cadastro de Usuários</a></li> 
+                    
+                    <li class="menu-title">Alunos e Frequência</li>
+                    <li class="menu-item"><a href="/alubusca">Buscar Alunos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        
+        <main class="content">
+            <div class="page-header">
+                <button class="btn-back" onclick="window.history.back()">
+    <i class="fas fa-arrow-left"></i> Voltar para Turmas
+</button>
+                <h2>Gerenciando Turma: 1º Ano A (Fundamental I)</h2>
+            </div>
+
+            <div class="turma-details-container">
+    <div class="card-details">
+        
+        <div class="detail-item">
+            <i class="fas fa-graduation-cap icon-lg"></i>
+            <p>Turma / Nível de Ensino:</p>
+            <h4>1º Ano A / Fundamental I</h4>
+        </div>
+        
+        <div class="detail-item">
+            <i class="fas fa-chalkboard-teacher icon-lg"></i>
+            <p>Professor Responsável:</p>
+            <h4>Ana Paula Mendes</h4>
+        </div>
+
+        <div class="detail-item">
+            <i class="fas fa-users icon-lg"></i>
+            <p>Alunos Matriculados:</p>
+            <h4>15 / 20 vagas</h4> 
+        </div>
+        
+        <div class="detail-item">
+            <i class="fas fa-clock icon-lg"></i>
+            <p>Turno / Ano Letivo:</p>
+            <h4>Matutino / 2025</h4>
+        </div>
+        
+        <div class="detail-actions">
+             <button 
+                  class="btn-action secondary-btn-icon" 
+                  onclick="window.location.href='/cadnovaTurma'">
+                  <i class="fas fa-edit"></i> Editar Detalhes
+             </button>
+        </div>
+    </div>
+</div>
+
+            <div class="tabs-container">
+
+                
+                <div class="tabs-header">
+                    <button class="tab-button active" data-tab="alunos"><i class="fas fa-users"></i> Lista de Alunos</button>
+                    <button class="tab-button" data-tab="frequencia"><i class="fas fa-calendar-alt"></i> Frequência e Diário</button>
+                    <button class="tab-button" data-tab="ocorrencias"><i class="fas fa-exclamation-triangle"></i> Ocorrências</button>
+                 </div>
+
+
+                 
+                <div class="tabs-content">
+                    <div id="alunos" class="tab-pane active">
+                        <div class="tab-actions-bar">
+                            <h3>Alunos Matriculados (15)</h3> 
+                        </div>
+                        
+         <div class="card-base table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Matrícula</th>
+                <th>Nome</th>
+                <th>Nascimento</th>
+                <th>Responsável</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>M1001</td><td>Richard Carmona</td><td>01/01/2015</td><td>Mãe: Joana</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1001'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1002</td><td>Isabelle Rocha</td><td>15/03/2015</td><td>Pai: Roberto</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1002'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1003</td><td>Lais Gabriele</td><td>20/05/2015</td><td>Mãe: Patrícia</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1003'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1004</td><td>Richard Silvestre</td><td>10/08/2015</td><td>Pai: Carlos</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1004'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1005</td><td>Matheus Vinicius</td><td>25/11/2015</td><td>Avó: Alice</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1005'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1006</td><td>Denis Henrique</td><td>03/02/2016</td><td>Pai: João</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1006'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1007</td><td>Miguel Fusari</td><td>14/04/2016</td><td>Mãe: Fernanda</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1007'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1008</td><td>Marcos Geovanne</td><td>29/06/2016</td><td>Pai: Pedro</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1008'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1009</td><td>Andressa Lucas</td><td>11/09/2016</td><td>Mãe: Clara</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1009'"><i class="fas fa-eye"></i></button></td></tr>
+            <tr><td>M1010</td><td>Breno Nunes</td><td>07/12/2016</td><td>Pai: Marcelo</td><td><button class="btn-table view" onclick="window.location.href='/telaTest?matricula=M1010'"><i class="fas fa-eye"></i></button></td></tr>
+        </tbody>
+    </table>
+</div>
+                    </div>
+
+                    <div id="frequencia" class="tab-pane">
+                        <div class="alert-info">
+                            <i class="fas fa-info-circle"></i> Use o diário eletrônico para lançar a frequência das aulas do dia.
+                        </div>
+
+                       <div id="conteudo-relatorio" class="diario-classe-container card-base card-full">
+                            <h2>Registro de Faltas - Diário de Classe (Mês)</h2> 
+                            
+                            <table class="tabela-diario">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Nº</th>
+                                        <th rowspan="2">Matrícula</th>
+                                        <th rowspan="2">Nome</th>
+                                        
+                                        <th colspan="31" class="cabecalho-mes">
+                                            REGISTRO DE FALTA - PREENCHER COM AS AUSÊNCIAS
+                                        </th>
+
+                                        <th rowspan="2" class="total-faltas">Faltas</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="cabecalho-dia">01</td><td class="cabecalho-dia">02</td><td class="cabecalho-dia">03</td><td class="cabecalho-dia">04</td><td class="cabecalho-dia">05</td>
+                                        <td class="cabecalho-dia">06</td><td class="cabecalho-dia">07</td><td class="cabecalho-dia">08</td><td class="cabecalho-dia">09</td><td class="cabecalho-dia">10</td>
+                                        <td class="cabecalho-dia">11</td><td class="cabecalho-dia">12</td><td class="cabecalho-dia">13</td><td class="cabecalho-dia">14</td><td class="cabecalho-dia">15</td>
+                                        <td class="cabecalho-dia">16</td><td class="cabecalho-dia">17</td><td class="cabecalho-dia">18</td><td class="cabecalho-dia">19</td><td class="cabecalho-dia">20</td>
+                                        <td class="cabecalho-dia">21</td><td class="cabecalho-dia">22</td><td class="cabecalho-dia">23</td><td class="cabecalho-dia">24</td><td class="cabecalho-dia">25</td>
+                                        <td class="cabecalho-dia">26</td><td class="cabecalho-dia">27</td><td class="cabecalho-dia">28</td><td class="cabecalho-dia">29</td><td class="cabecalho-dia">30</td>
+                                        <td class="cabecalho-dia">31</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="linha-aluno" data-aluno-id="M1001"><td>001</td><td>M1001</td><td class="nome-aluno">Richard Carmona</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1002"><td>002</td><td>M1002</td><td class="nome-aluno">Isabelle Rocha</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1003"><td>003</td><td>M1003</td><td class="nome-aluno">Lais Gabriele</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1004"><td>004</td><td>M1004</td><td class="nome-aluno">Richard Silvestre</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1005"><td>005</td><td>M1005</td><td class="nome-aluno">Matheus Vinicius</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1006"><td>006</td><td>M1006</td><td class="nome-aluno">Denis Henrique</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1007"><td>007</td><td>M1007</td><td class="nome-aluno">Miguel Fusari</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1008"><td>008</td><td>M1008</td><td class="nome-aluno">Marcos Geovanne</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1009"><td>009</td><td>M1009</td><td class="nome-aluno">Andressa Lucas</td><td class="total-faltas"></td></tr>
+                                    <tr class="linha-aluno" data-aluno-id="M1010"><td>0010</td><td>M10010</td><td class="nome-aluno">Breno Nunes</td><td class="total-faltas"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script src="../public/js/gerenciamentoTurmas.js"></script>
+</body>
+</html>
+                       <button id="gerar-pdf-btn" class="btn-action primary-btn-icon" style="margin-top: 20px;"><i class="fas fa-file-pdf"></i> Gerar Relatório Completo</button>
+                    </div>
+
+                    <div id="ocorrencias" class="tab-pane">
+   <div class="tab-actions-bar">
+    <a href="ocorrencias.ejs" class="btn-action danger-btn-icon">
+        <i class="fas fa-bullhorn"></i> 
+        Nova Ocorrência
+    </a>
+</div>
+    
+    <div class="filter-bar">
+        <input type="text" placeholder="Buscar por aluno, tipo ou descrição..." class="search-input">
+        <select class="filter-select">
+            <option value="">Filtrar por Tipo</option>
+            <option value="Comportamento">Comportamento</option>
+            <option value="Elogio">Elogio</option>
+            <option value="Atraso">Atraso</option>
+        </select>
+    </div>
+    
+    <div class="card-base table-wrapper">
+        <table class="occurrence-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data</th>
+                    <th>Aluno</th>
+                    <th>Tipo</th>
+                    <th>Gravidade</th>
+                    
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="occurrence-list">
+                <tr>
+                    <td>001</td>
+                    <td>29/10/2025 10:30</td>
+                    <td>Richard Carmona</td>
+                    <td>Comportamento</td>
+                    <td class="severity medium">Média</td>
+                    <td class="status pending">Pendente</td>
+                    <td>Convocação de pais</td>
+                   
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>28/10/2025 08:00</td>
+                    <td>Isabelle Rocha</td>
+                    <td>Elogio</td>
+                    <td class="severity low">Baixa</td>
+                    <td class="status resolved">Resolvida</td>
+                    <td>Registro no diário</td>
+                    
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+                </div>
+            </div>
+        </main>
+    </div> 
+
+    
+    
+ <script src="../public/js/gerenciamentoTurmas.js"></script>
+</body>
+</html>

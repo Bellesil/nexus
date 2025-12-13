@@ -1,0 +1,276 @@
+:root {
+    --cor-principal: #393e6d; /* Azul Escuro/Roxo Principal */
+    --cor-secundaria: #7492c9; /* Azul Médio */
+    --cor-terciaria: #6d788e; /* Cinza-Azulado */
+    --cor-fundo: #c7c2e3; /* Fundo Lilás Claro */
+    --cor-texto: #343a40; 
+    --cor-borda: #dee2e6;
+    --cor-clara-card: #fdfdfe; /* Fundo muito claro para contraste */
+    --cor-alerta: #ffc107; /* Amarelo (Atraso) */
+    --cor-sucesso: #28a745; /* Verde (Status OK) */
+ 
+    --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    /* Novas variáveis para o estilo Gamificado (Duolingo) */
+    --cor-btn-acao: #5c6bc0; /* Azul médio para botões principais */
+    --sombra-btn-acao: 0 4px #435091; /* Sombra 3D para o botão de ação */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* -------------------------- */
+/* 1. Navbar e Header */
+/* -------------------------- */
+.navbar {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: var(--sombra-card);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--cor-principal);
+}
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.logo-area h1 { font-size: 1.5em; color: var(--cor-principal); margin: 0; }
+.logo-img { height: 30px; width: auto; }
+.navbar nav a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+.navbar nav a:hover, .navbar nav a.active {
+    color: var(--cor-principal);
+    font-weight: bold;
+    border-bottom: 2px solid var(--cor-principal);
+}
+
+/* -------------------------- */
+/* 2. Conteúdo Principal e Tabs */
+/* -------------------------- */
+.main-content {
+    padding: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Título Humanizado */
+.main-content h2 {
+    color: var(--cor-principal);
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+.tabs {
+    display: flex; /* Garante que os botões de tab fiquem em linha */
+    border-bottom: 2px solid var(--cor-borda);
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--cor-terciaria);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0; /* Impede que os botões encolham */
+}
+
+.tab-button.active {
+    color: var(--cor-principal);
+    border-bottom: 3px solid var(--cor-principal);
+}
+
+.tab-content {
+    display: none;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-card);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* -------------------------- */
+/* 3. Layout do Histórico (Tabela) */
+/* -------------------------- */
+.historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filtro-data select {
+    padding: 8px;
+    border: 2px solid var(--cor-terciaria);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.tabela-container {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+#tabelaHistorico {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tabelaHistorico th, #tabelaHistorico td {
+    padding: 14px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+#tabelaHistorico th {
+    background-color: var(--cor-principal);
+    color: white;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+/* Status Colors (Gamificado) */
+.status-alerta {
+    color: var(--cor-alerta);
+    font-weight: bold;
+}
+.status-regular {
+    color: var(--cor-sucesso);
+    font-weight: bold;
+}
+
+
+/* -------------------------- */
+/* 4. Layout do Perfil (Cartão de Status) */
+/* -------------------------- */
+.perfil-card {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+.foto-aluno {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Destaque da foto com uma borda principal */
+    border: 4px solid var(--cor-principal); 
+}
+
+.nome-aluno {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin: 0;
+}
+
+.matricula-aluno {
+    font-size: 1em;
+    color: var(--cor-terciaria);
+    margin: 0;
+}
+
+.dados-secao {
+    padding: 15px;
+    /* Borda lateral para dar ênfase, usando a cor secundária */
+    border-left: 5px solid var(--cor-secundaria); 
+    background-color: var(--cor-clara-card); 
+    border-radius: 6px;
+}
+
+.dados-secao h4 {
+    margin-top: 0;
+    color: var(--cor-principal);
+    font-size: 1.2em;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed var(--cor-borda); /* Linha tracejada amigável */
+}
+
+/* Ações (Botões Gamificados) */
+.perfil-acoes {
+    margin-top: 10px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-alterar-senha, .btn-notificacoes {
+    padding: 12px 20px;
+    background-color: var(--cor-btn-acao);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--sombra-btn-acao); /* Efeito 3D */
+}
+
+.btn-alterar-senha:hover, .btn-notificacoes:hover {
+    background-color: #4a5492; /* Tom mais escuro no hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px var(--sombra-btn-acao);
+}
+
+
+
+
+
+
+/* -------------------------- */
+/* 5. Responsividade */
+/* -------------------------- */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .navbar nav { margin-top: 10px; width: 100%; }
+    .navbar nav a { margin-left: 0; margin-right: 15px; display: inline-block; }
+    
+    .historico-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .perfil-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .perfil-acoes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn-alterar-senha, .btn-notificacoes {
+        width: 100%;
+    }
+}

@@ -1,0 +1,232 @@
+/* Variáveis de Cor para facilitar a mudança global */
+:root {
+    --primary-color: #6f42c1;      /* Roxo Principal */
+    --primary-dark: #563d7c;      /* Roxo Escuro para Sidebar e Destaques */
+    --secondary-color: #007bff;   /* Azul de Destaque */
+    --background-light: #f8f9fa; /* Fundo Leve */
+    --text-color: #333;
+    --text-light: #f1f1f1;
+    --navbar-height: 70px; /* Variável para padronizar a altura da barra superior */
+}
+
+/* Estilos Globais e Tipografia */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1 {
+    color: #5d3d8a;
+    border-bottom: 2px solid #5d3d8a;
+    padding-bottom: 10px;
+}
+
+/* -------------------------------------------------- */
+/* 1. NAVBAR (Barra Superior Fixa) */
+/* -------------------------------------------------- */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: var(--navbar-height); /* Usando a variável */
+    z-index: 1000;
+    box-sizing: border-box; 
+
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 20px;
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    min-width: 320px;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.navbar .logo img {
+    height: 40px; 
+    width: 40px; 
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px; 
+}
+
+.navbar .user-info {
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar .user-info a {
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid white;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.navbar .user-info a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* -------------------------------------------------- */
+/* 2. SIDEBAR (Menu Lateral Fixo) */
+/* -------------------------------------------------- */
+
+.sidebar {
+    width: 250px;
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+    
+    /* FIXA O MENU */
+    position: fixed; 
+    top: var(--navbar-height); /* <-- CORRIGIDO: Inicia logo abaixo da Navbar */
+    left: 0;
+    height: calc(100vh - var(--navbar-height)); /* <-- CORRIGIDO: Altura total menos a Navbar */
+    z-index: 900;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-size: 0.85em;
+    color: #a0a0a0;
+    padding: 15px 20px 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.menu-item a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-light);
+    transition: background-color 0.3s;
+    border-left: 5px solid transparent;
+}
+
+.menu-item a:hover {
+    background-color: #6a5a87;
+}
+
+.menu-item.active a {
+    background-color: var(--primary-color);
+    border-left-color: var(--secondary-color);
+    font-weight: 700;
+}
+
+/* -------------------------------------------------- */
+/* 3. LAYOUT PRINCIPAL E CONTENT-WRAPPER */
+/* -------------------------------------------------- */
+
+.main-layout {
+    display: flex;
+    margin-top: var(--navbar-height); /* <-- CORRIGIDO: Empurra o layout para baixo da Navbar */
+    width: 100%;
+    min-height: calc(100vh - var(--navbar-height));
+    overflow-x: hidden; 
+}
+
+.content-wrapper {
+    /* Garante o espaço à esquerda do menu fixo */
+    margin-left: 250px; 
+    
+    /* Ocupa o restante da largura */
+    width: calc(100% - 250px);
+    box-sizing: border-box; 
+    max-width: calc(100% - 250px);
+    padding: 0; 
+}
+
+/* Container Principal do Conteúdo (A tabela e filtros estão aqui) */
+.content-container {
+    /* Centralização horizontal: 20px de margem superior/inferior, AUTO nas laterais */
+    margin: 20px auto; 
+    
+    box-sizing: border-box;
+    
+    max-width: 1200px; /* Limite de largura para não ficar muito esticado */
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================== */
+/* ESTILOS DA BUSCA E FILTRO */
+/* ============================================== */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#search-input, #turma-filter, #apply-filters {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+#apply-filters {
+    background-color: #5d50c6; 
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    border: none; /* Adicionando borda nula para consistência */
+}
+
+/* ============================================== */
+/* ESTILOS DA TABELA */
+/* ============================================== */
+.table-container {
+    overflow-x: auto; 
+    /* Removido o padding 20px para não duplicar com o padding do content-container, 
+       mas foi mantido se a intenção é ter uma caixa visual extra */
+    background-color: white;
+    padding: 0; /* Ajustado para 0, se for apenas um wrapper */
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%; /* Isso garante que a tabela preencha o container */
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background-color: #f4f4f4;
+    font-weight: 600;
+}

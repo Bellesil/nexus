@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<%- include('./partials/head_cursosTurmas') %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Turmas Ativas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="icon" href="/img/android-chrome-192x192.png" type="image/x-icon">
+    <link rel="stylesheet" href="telaPrincAdm.css">
+    <link rel="stylesheet" href="cursosTurmas.css"> 
+    
+    </head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+           <img src="/img/android-chrome-192x192.png" alt="Logo Nexus Flow" class="logo-img">
+            <span>Nexus Flow</span>
+        </div>
+        <div class="user-info">
+            <span>Olá, Administrador!</span>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <nav>
+                <ul class="menu-list">
+                    <li class="menu-item"><a href="/telaPrincAdm">Dashboard</a></li>
+                    
+                    <li class="menu-title">Gestão Escolar</li>
+                    <li class="menu-item active"><a href="/cursosTurmas">Cursos e Turmas</a></li>
+                    <li class="menu-item"><a href="/cadUsuario">Cadastro de Usuários</a></li>
+                    
+                
+                    <li class="menu-item"><a href="/alubusca">Buscar Alunos</a></li>
+                    
+                    
+                    
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <div class="page-header">
+                <h2>Turmas Ativas (Visão Detalhada)</h2>
+                <a href="/cadnovaTurma" class="btn-action primary-add-btn">
+                    <i class="fas fa-plus"></i> Adicionar Nova Turma
+                </a>
+            </div>
+            
+            <div class="action-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i> 
+                    <input type="text" id="search-turma" placeholder="Buscar por turma, professor ou turno..." class="input-search">
+                </div>
+                
+                <div class="filter-box">
+                    <label for="filter-status">Status:</label>
+                    <select id="filter-status" class="input-select">
+                        <option value="ativa">Ativa</option>
+                        <option value="inativa">Inativa</option>
+                        <option value="todas">Todas</option>
+                    </select>
+                </div>
+            </div>
+            
+            <p class="description-hint">
+                <i class="fas fa-info-circle"></i> 
+                Clique em um cartão ou em "Gerenciar" para acessar o diário de classe e frequência.
+            </p>
+
+            <div class="turmas-grid">
+
+                <div class="turma-card" data-status="ativa" data-professor="Maria">
+                    <div class="turma-header">
+                        <span class="turma-title">1º Ano A</span>
+                        <span class="turma-course-tag">Fundamental I</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Maria da Silva</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 10</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Matutino</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=1AnoA'">Gerenciar</button>
+                    </div>
+                </div>
+
+                <div class="turma-card inativa" data-status="inativa" data-professor="João">
+                    <div class="turma-header">
+                        <span class="turma-title">3º Ano B (Encerrada)</span>
+                        <span class="turma-course-tag">Fundamental I</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> João Souza</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 13</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Vespertino</p>
+                    </div>
+                    <div class="turma-footer">
+                        
+                    </div>
+                </div>
+                
+                <div class="turma-card" data-status="ativa" data-professor="Ana">
+                    <div class="turma-header">
+                        <span class="turma-title">6º Ano C</span>
+                        <span class="turma-course-tag">Fundamental II</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Ana Lúcia</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 15</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Matutino</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=6AnoC'">Gerenciar</button>
+                    </div>
+                </div>
+
+                <div class="turma-card" data-status="ativa" data-professor="Carlos">
+                    <div class="turma-header">
+                        <span class="turma-title">1ª Série A</span>
+                        <span class="turma-course-tag secundaria">Ensino Médio</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Carlos Eduardo</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 11</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Noturno</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=1SerieA'">Gerenciar</button>
+                    </div>
+                </div>
+
+                <div class="turma-card" data-status="ativa" data-professor="Lúcia">
+                    <div class="turma-header">
+                        <span class="turma-title">2ª Série B</span>
+                        <span class="turma-course-tag secundaria">Ensino Médio</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Lúcia Mendes</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 14</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Vespertino</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=2SerieB'">Gerenciar</button>
+                    </div>
+                </div>
+                
+                <div class="turma-card" data-status="ativa" data-professor="Pedro">
+                    <div class="turma-header">
+                        <span class="turma-title">9º Ano D</span>
+                        <span class="turma-course-tag">Fundamental II</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Pedro Alvares</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 11</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Matutino</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=9AnoD'">Gerenciar</button>
+                    </div>
+                </div>
+
+                <div class="turma-card" data-status="ativa" data-professor="Pedro">
+                    <div class="turma-header">
+                        <span class="turma-title">1º Ano D</span>
+                        <span class="turma-course-tag">Fundamental II</span>
+                    </div>
+                    <div class="turma-body">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>Prof.:</strong> Pedro Alvares</p>
+                        <p><i class="fas fa-users"></i> <strong>Alunos:</strong> 16</p>
+                        <p><i class="fas fa-clock"></i> <strong>Turno:</strong> Matutino</p>
+                    </div>
+                    <div class="turma-footer">
+                        <button class="btn-small-action" onclick="window.location.href='/gerenciamentoTurmas?id=1AnoD'">Gerenciar</button>
+                    </div>
+                </div>
+
+            </div>
+            
+        </main>
+    </div>
+    
+    <script src="/js/cursosTurmas.js"></script>
+
+</body>
+</html>
