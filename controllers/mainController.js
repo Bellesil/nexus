@@ -10,7 +10,6 @@ const mostrainicio = (req, res) => {
     
 }
 
-
 const mostraPaginaCadastro = (req, res) => {
 
     console.log('mainController.js','mostraPaginaCadastro()')
@@ -40,82 +39,24 @@ const  mostraPaginaIndex = (req, res) => {
 }
 
 
-const  mostraPaginaAluno = async (req, res) => {
-
-    console.log('mainController.js','mostraPaginaAluno()')
-    console.log('req.session', req.session)
-    
-    const id = req.session.user.id 
-
-    
-    const ocorrencias = await Ocorrencias.findOcorrencias();
-
-    let dados = {
-        
-        titulo:'Cadastrar exemplo',
-        ocorrencias: ocorrencias
-    }
-
-    res.render('aluno', {dados:dados})
-     
-}
-
-
-
+//tela de dashboard
+//=========================================================================================
 const mostraPaginatelaPrincAdm = (req, res) => {
     console.log('mainController.js','mostraPaginatelaPrincAdm()');
+
+    const dados = { 
+            titulo: 'Dashboard'
+        }
     
     // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('telaPrincAdm'); 
+    return res.render('telaPrincAdm', {dados:dados}); 
 }
 
 
 
-const mostraPaginacursosTurmas = (req, res) => {
-    console.log('mainController.js','mostraPaginacursosTurmas()');
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('cursosTurmas'); 
-}
 
 
-const mostraPaginagerenciamentoTurmas = (req, res) => {
-    console.log('mainController.js','mostraPaginagerenciamentoTurmas()');
 
-
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('gerenciamentoTurmas'); 
-}
-
-
-const mostraPaginacadnovaTurma = (req, res) => {
-    console.log('mainController.js','mostraPaginacadnovaTurma()');
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('cadnovaTurma'); 
-}
-
-const mostraPaginacadUsuario = (req, res) => {
-    console.log('mainController.js','mostraPaginacadUsuario()');
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('cadUsuario'); 
-}
-
-const mostraPaginaalubusca = (req, res) => {
-    console.log('mainController.js','mostraPaginaalubusca()');
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('alubusca'); 
-}
-
-const mostraPaginatelaTest = (req, res) => {
-    console.log('mainController.js','mostraPaginatelaTest()');
-    
-    // Renderiza a view (arquivo EJS) da tela principal de administrador
-    return res.render('telaTest'); 
-}
 
 const mostraPaginaocorrencias = (req, res) => {
     console.log('mainController.js','mostraPaginaocorrencias)');
@@ -123,7 +64,6 @@ const mostraPaginaocorrencias = (req, res) => {
     // Renderiza a view (arquivo EJS) da tela principal de administrador
     return res.render('ocorrencias'); 
 }
-
 
 
 const mostrarIndex = (req, res) => {
@@ -216,42 +156,12 @@ const index = async (req, res) => {
 };
 
 
-
-
-
-
-
-
-
-
-
-
-
-const  excluirExemplo = (req, res) => {
-
-    console.log('mainController.js','alterarExemplo()')
-    const id = req.params.id;
-
-    Exemplo.deleteExemplo(id)
-    
-    return res.send('dados excluidos com sucesso')
-
-}
-
 module.exports =  {
     mostrainicio,
     mostraPaginaCadastro,
     mostraPaginaIndex,
-    mostraPaginaAluno,
     mostraPaginatelaPrincAdm,
-    mostraPaginacursosTurmas,
-    mostraPaginagerenciamentoTurmas,
-    mostraPaginacadnovaTurma,
-    mostraPaginacadUsuario,
-    mostraPaginaalubusca,
-    mostraPaginatelaTest,
     mostraPaginaocorrencias,
-mostrarIndex,
-index,
-
+    mostrarIndex,
+    index,
 };

@@ -1,6 +1,72 @@
 // controllers/turmaController.js
 const turmaModel = require('../models/Turma');
 
+
+exports.mostraPaginacursosTurmas = (req, res) => {
+    
+    console.log('mainController.js','mostraPaginacursosTurmas()');
+    
+    const dadosDaPagina = {
+        dados: { 
+            titulo: 'Gestão de Cursos e Turmas', 
+        }
+    };
+    res.render('cursosTurmas', dadosDaPagina);
+}
+
+
+exports.mostraPaginagerenciamentoTurmas = (req, res) => {
+    console.log('mainController.js','mostraPaginagerenciamentoTurmas()');
+    
+    // Renderiza a view (arquivo EJS) da tela principal de administrador
+    return res.render('gerenciamentoTurmas'); 
+}
+
+
+exports.mostraPaginacadnovaTurma =  (req, res) => {
+
+     console.log('mainController.js','mostraPaginacadnovaTurma()');
+   
+    const dadosDaPagina = {
+        dados: { 
+            titulo: 'Adicionar nova turma', 
+        }
+    };
+    res.render('cadnovaTurma', dadosDaPagina);
+}
+
+
+exports.mostraPaginagerenciamentoTurmas = (req, res) => {
+   
+    const dados =  { 
+        titulo: 'Gerenciar Turmas', 
+    }
+    
+    res.render('gerenciamentoTurmas', {dados:dados});
+}
+
+
+exports.mostraPaginatelaTest = (req, res) => {
+    console.log('mainController.js','mostraPaginatelaTest()');
+
+    const matriculaDoAluno = req.query.matricula;
+    
+    const dados =  { 
+        titulo: 'Perfil Detalhado do Aluno', 
+        aluno: {
+            matricula: matriculaDoAluno,
+            nome: 'Nome do Aluno Simulado', // Substitua pelo resultado da busca no DB
+            turma: '1º Ano A',
+        }        
+    }
+
+
+    // Renderiza a view (arquivo EJS) da tela principal de administrador
+    return res.render('telaTest',{dados:dados}); 
+}
+
+
+
 // ROTA GET: Mostra o formulário de cadastro (Renderiza a View)
 exports.mostrarFormularioCadastro = async (req, res) => {
     try {
