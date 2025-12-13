@@ -1,5 +1,71 @@
 // controllers/turmaController.js
 const alunoModel = require('../models/Aluno');
+const Ocorrencias = require('../models/ocorrenciasModel.js')
+
+
+// pagina com a relatório de ocorrencias do aluno
+exports.mostraPaginaAluno = async (req, res) => {
+
+    console.log('alunoController.js','mostraPaginaAluno()')
+    console.log('req.session', req.session)
+    
+    const id = req.session.user.id 
+
+    
+    const ocorrencias = await Ocorrencias.findOcorrencias();
+
+    let dados = {
+        
+        titulo:'Cadastrar exemplo',
+        ocorrencias: ocorrencias
+    }
+
+    res.render('aluno', {dados:dados})
+     
+}
+
+
+exports.mostraPaginaalubusca = (req, res) => {
+    console.log('alunoController.js','mostraPaginaalubusca()');
+    
+    const  dados = { 
+        titulo: 'Buscar Alunos'
+    }
+
+    // Renderiza a view (arquivo EJS) da tela principal de administrador
+    return res.render('alubusca',{dados:dados}); 
+}
+
+
+
+// pagina de cadastro de aluno
+exports.mostraPaginacadUsuario = (req, res) => {
+    console.log('alunoController.js','mostraPaginacadUsuario()');
+
+    let dados = {
+        titulo:'Cadastrar Usuario',
+    }
+    
+    // Renderiza a view (arquivo EJS) da tela principal de administrador
+    return res.render('cadUsuario', {dados:dados}); 
+}
+
+
+// matricula um aluno
+exports.cadastrarUsuario = (req, res) => {
+    console.log('alunoController.js','cadastrarUsuario()')
+    console.log('req.session',req.session)
+    console.log('req.session',req.body)
+
+    process.exit()
+
+}
+
+
+
+
+
+
 
 
 

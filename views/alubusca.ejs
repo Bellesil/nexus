@@ -1,20 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-br">
     <%- include('./partials/head_alubusca') %>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login e Cadastro de Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="/css/telaPrincAdm.css">
-    <link rel="stylesheet" href="/css/alubusca.css">
-    <a href="/cadUsuarios"></a>
 
-</head>
 <body>
 
-    <div class="navbar">
+    <!-- <div class="navbar">
         <div class="logo">
             <img src="/img/android-chrome-192x192.png" alt="Logo da Empresa">
             <span>Nexus Flow</span>
@@ -23,11 +13,12 @@
             <span>Olá, Administrador!</span>
             <a href="/logout">Sair</a>
         </div>
-    </div>
+    </div> -->
+     <%- include('./partials/navbar') %>
 
     <div class="main-layout">
         
-        <aside class="sidebar">
+        <!-- <aside class="sidebar">
             <nav>
                 <ul class="menu-list">
                     <li class="menu-item" data-page="telaPrinc.Adm.html"><a href="/telaPrincAdm">Dashboard</a></li>
@@ -38,7 +29,9 @@
                     <li class="menu-item active" data-page="alunos_busca.html"><a href="/alubusca">Buscar Alunos</a></li>
                 </ul>
             </nav>
-        </aside>
+        </aside> -->
+
+        <%- include('./partials/sidebar') %>
 
 
         <main class="content-wrapper">
